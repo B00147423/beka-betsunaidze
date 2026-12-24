@@ -38,11 +38,12 @@ export const projects = [
  },
  {
   slug:"tile2dengine", name:"Tile2DEngine", subtitle:"2D game engine & editor", category:"C++ · Graphics", status:"In development",
-  summary:"A custom 2D game engine and editor with real-time scene editing, GPU rendering and an asset pipeline.",
-  stack:["C++","OpenGL","ImGui","JSON"],link:"https://github.com/B00147423/Tile2DEngine",linkText:"View source on GitHub",images:[],
+  summary:"A custom C++ and OpenGL 2D engine with a dockable level editor, terrain tools, sprite-sheet editing and scene playback.",
+  stack:["C++","OpenGL","Dear ImGui","GLFW","JSON"],link:"https://github.com/B00147423/Tile2DEngine",linkText:"View source on GitHub",
+  images:[["/projects/tile2d-editor.webp","Level editor with grid-based terrain, scene settings and sprite selection"],["/projects/tile2d-performance.webp","Live rendering diagnostics showing frame timing, sprite counts and draw calls"],["/projects/tile2d-animation.webp","Animation controls, sprite-sheet selection and saved scene browser"]],
   challenge:"Keep editor operations independent of rendering and persistence while supporting fast iteration on tile-based scenes.",
-  implementation:["Built scene editing, camera controls and GPU-accelerated rendering.","Designed deterministic binary and JSON scene serialisation decoupled from live editor state.","Implemented asset management and hot-reloading for textures and shaders."],
-  outcome:"An interactive C++ editor with scene editing, predictable state reloads and an iterative graphics workflow.",
+  implementation:["Built a dockable editor with grid-based placement, terrain brush, rectangle, bucket and 47-mask autotiling tools.","Implemented scene selection, grouped undo and redo, camera controls and OpenGL rendering.","Designed binary map files with readable JSON companions, and shared scene playback between the editor and standalone game."],
+  outcome:"An interactive C++ editor with scene editing, in-editor play and stop preview, sprite-sheet tools, and live rendering diagnostics. The screenshots are captured from the running editor.",
   diagram:[["ImGui editor","Editing / camera input"],["Scene state","Tiles / entities"],["OpenGL renderer","GPU draw pipeline"],["Serialization","Binary / JSON"]]
  }
 ];
