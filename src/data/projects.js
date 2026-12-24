@@ -30,10 +30,11 @@ export const projects = [
  {
   slug:"jigsaw", name:"Jigsaw", subtitle:"Collaborative puzzle platform", category:"Real-time · Full-stack", status:"Completed project",
   summary:"An online puzzle game with collaborative and competitive modes, live scoring and shared game state.",
-  stack:["Django","Django Channels","JavaScript","WebSockets","PostgreSQL","Docker"], link:"https://github.com/B00147423/DjangoProject",linkText:"View source on GitHub",images:[],
+  stack:["Django","Django Channels","JavaScript","WebSockets","PostgreSQL","Docker"], link:"https://github.com/B00147423/DjangoProject",linkText:"View source on GitHub",
+  images:[["/projects/jigsaw-collaborative.webp","Collaborative match in progress with shared puzzle board, participants, move counter and live chat"],["/projects/jigsaw-versus.webp","Competitive match showing both players’ puzzle boards and live move counts"],["/projects/jigsaw-dashboard.webp","Puzzle collection with category filters and custom puzzle creation"]],
   challenge:"Prevent conflicting puzzle-piece moves when multiple players interact concurrently and keep game state aligned across clients.",
   implementation:["Implemented server-side piece locking and real-time shared game state.","Built collaborative and 1v1 competitive puzzle modes with live scores and persistent sessions.","Used Django Channels, PostgreSQL and Docker for the application stack."],
-  outcome:"A working multiplayer puzzle platform with authentication, score tracking, game history and multiple difficulty options.",
+  outcome:"A working multiplayer puzzle platform with authentication, score tracking, game history and multiple difficulty options. Screenshots show the application running locally with demo players, including actual collaborative and competitive puzzle moves.",
   diagram:[["Player browsers","Puzzle interactions"],["Django Channels","WebSocket events / piece locking"],["Django API","Sessions / scoring"],["PostgreSQL","Persistent state"]]
  },
  {
