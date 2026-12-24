@@ -1,52 +1,20 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Github, MapPin, GraduationCap, Code2 } from "lucide-react";
+import { projects } from "../data/projects";
+import { ProjectCard, Contact, social } from "../components/Showcase";
 
-import { useState } from "react";
-import HomeContent from "../components/HomeContent";
-import AboutContent from "../components/AboutContent";
-import PortfolioContent from "../components/PortfolioContent";
-import ResumeContent from "../components/ResumeContent";
-
-export default function Home() {
-  const [activeTab, setActiveTab] = useState("home");
-
-  const tabs = [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "portfolio", label: "Portfolio" },
-    { id: "resume", label: "Resume" }
-  ];
-
-  return (
-    <div className="flex flex-col h-full">
-      {/* Tab Navigation */}
-      <nav className="flex gap-6 mb-4">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`text-sm font-medium transition-colors border-b-2 pb-1 ${
-              activeTab === tab.id
-                ? "text-yellow-400 border-yellow-400"
-                : "text-gray-400 border-transparent hover:text-yellow-400 hover:border-yellow-400"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </nav>
-
-          {/* Tab Content */}
-          <div className="flex-1 overflow-y-auto p-2">
-            {activeTab === "home" && (
-              <HomeContent
-                onViewPortfolio={() => setActiveTab("portfolio")}
-                onViewResume={() => setActiveTab("resume")}
-              />
-            )}
-            {activeTab === "about" && <AboutContent />}
-            {activeTab === "portfolio" && <PortfolioContent />}
-            {activeTab === "resume" && <ResumeContent />}
-          </div>
-    </div>
-  );
+export default function Home(){
+ return <>
+ <section className="hero">
+  <div className="hero-content"><p className="availability"><span/> Available for graduate & junior roles</p>
+   <h1>Beka Betsunaidze<span>.</span></h1>
+   <h2>Software Developer</h2>
+   <p className="hero-description">Computing graduate building practical software across backend systems, real-time applications and mobile development. I enjoy turning ideas into working products, from development to testing and release.</p>
+   <div className="actions"><a className="button primary" href="#projects">Explore my work <ArrowRight size={19}/></a><a className="button secondary" href={social.github}><Github size={19}/> GitHub <ArrowUpRight size={15}/></a></div>
+  </div>
+  <div className="hero-aside"><div className="hero-stat"><span className="stat-label"><GraduationCap size={17}/> Education</span><strong>TU Dublin</strong><p>B.Sc. (Hons.) Computing · 2025</p></div><div className="hero-stat"><span className="stat-label"><MapPin size={17}/> Based in</span><strong>Dublin, Ireland</strong><p>Open to on-site and hybrid roles</p></div><div className="hero-stat"><span className="stat-label"><Code2 size={17}/> Technical focus</span><strong>Backend & full-stack</strong><p>Python · TypeScript · C++</p></div></div>
+ </section>
+ <section id="projects" className="work-section"><div className="section-heading"><div><h2>Selected projects</h2><p>Independent development, from mobile products to real-time systems.</p></div></div><div className="project-grid">{projects.map(project=><ProjectCard key={project.slug} project={project}/>)}</div></section>
+ <Contact/>
+ </>;
 }
